@@ -1,20 +1,19 @@
 import Header from "@/components/Header";
 import { statsHeaderItems } from "@/constants"
 import StockLogView from "./stockLog-view";
-import { getSuppliers } from "../supplier/actions";
-import { getProducts } from "../product/actions";
 import { getCategories } from "../category/actions";
 import { getStores } from "../store/actions";
 import { getStockLogs } from "./actions";
 
 export const instant = false;
 
-export default async function ProductPage() {
-    const stockLogs = await getStockLogs()
-
-    const categories = await getCategories()
-
-    const stores = await getStores()
+export default async function StockLogPage() {
+    // Run independent database queries in parallel
+    const [stockLogs, categories, stores] = await Promise.all([
+        getStockLogs(),
+        getCategories(),
+        getStores()
+    ])
 
     const totalInbound = stockLogs.reduce((totalValue, currentValue) => {
         if (currentValue.reason === "RESTOCK") {
@@ -65,8 +64,7 @@ export default async function ProductPage() {
                 stores={stores}
                 stockLogConfig={stockLogConfig} 
                 stats={stats}  
-            />
-            
+            />         
         </div>
     )
 }

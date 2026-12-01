@@ -34,7 +34,7 @@ export default function StatsHeader({ pageTitle, buttonText, subline, stats, onA
                     {stats.map(stat => (
                         <div key={stat.cardTitle} className="bg-white rounded-2xl p-6 shadow-sm space-y-2">
                             <p className="text-sm font-semibold text-slate-500">{stat.cardTitle}</p>
-                            <p className="text-4xl font-bold">{stat.value}</p>
+                            <p className="text-4xl font-bold break-words">{stat.value}</p>
                                 <p className="text-sm font-medium text-slate-400">{stat.subline}</p>
                         </div>
                     ))}

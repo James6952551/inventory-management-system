@@ -1,22 +1,19 @@
 import Header from "@/components/Header";
 import { statsHeaderItems } from "@/constants"
 import { getProducts } from "./actions";
-import SupplyView from "./product-view";
+import ProductView from "./product-view";
 import { getCategories } from "../category/actions";
 import { getSuppliers } from "../supplier/actions";
 
 export const instant = false;
 
 export default async function ProductPage() {
-    const products = await getProducts()
-
-    const categories = await getCategories()
-
-    const suppliers = await getSuppliers()
-
-    const suppliersEithPhone = products.filter((product) => {
-        return product.name
-    })
+    // Run independent database queries in parallel
+    const [products, categories, suppliers] = await Promise.all([
+        getProducts(),
+        getCategories(),
+        getSuppliers()
+    ])
 
     const productConfig = statsHeaderItems.find(item => item.pageTitle === "Product")
 
@@ -43,20 +40,17 @@ export default async function ProductPage() {
         }
     ]
 
-    
-
     return (
         <div className="bg-gray-50 w-full">
             {/* Header */}
             <Header />
-            <SupplyView 
+            <ProductView 
                 products={products}
                 categories={categories}
                 suppliers={suppliers}
                 productConfig={productConfig}   
                 stats={stats} 
-            />
-            
+            />       
         </div>
     )
 }

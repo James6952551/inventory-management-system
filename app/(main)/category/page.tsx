@@ -7,9 +7,11 @@ import { prisma } from "@/lib/prisma";
 export const instant = false;
 
 export default async function CategoryPage() {
-    const categories = await getCategories()
-
-    const productsCount = await prisma.product.count()
+    // Run independent database queries in parallel
+    const [categories, productsCount] = await Promise.all([
+        getCategories(),
+        prisma.product.count()
+    ])
 
     const unassignedCategory = categories.filter((category) => {
         return category.products.length <= 0
@@ -40,8 +42,6 @@ export default async function CategoryPage() {
         }
     ]
 
-    
-
     return (
         <div className="bg-gray-50 w-full">
             {/* Header */}
@@ -51,7 +51,6 @@ export default async function CategoryPage() {
                 categoryConfig={categoryConfig}   
                 stats={stats} 
             />
-            
         </div>
     )
 }

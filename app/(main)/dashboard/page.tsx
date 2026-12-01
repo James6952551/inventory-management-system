@@ -8,16 +8,16 @@ export const instant = false;
 
 // Reusable helper so totalProfits and NovemberProfits stay mathematically identical
 function calculateLogProfit(log: {
-    changeAmount: number;
+    changeAmount: number
     product: {
-        sellingPrice: { toNumber: () => number };
-        costPrice: { toNumber: () => number };
-    };
+        sellingPrice: { toNumber: () => number }
+        costPrice: { toNumber: () => number }
+    }
 }) {
     const quantity = Math.abs(log.changeAmount);
-    const sellingPrice = log.product.sellingPrice.toNumber();
-    const costPrice = log.product.costPrice.toNumber();
-    return (sellingPrice - costPrice) * quantity;
+    const sellingPrice = log.product.sellingPrice.toNumber()
+    const costPrice = log.product.costPrice.toNumber()
+    return (sellingPrice - costPrice) * quantity
 }
 
 export default async function DashboardPage() {
@@ -30,36 +30,36 @@ export default async function DashboardPage() {
             where: { reason: "SALE" },
             include: { product: true },
         }),
-    ]);
+    ])
 
     const dashboardConfig = statsHeaderItems.find(
         (item) => item.pageTitle === "Dashboard"
-    );
+    )
 
     if (!dashboardConfig) {
-        return <div>Configuration not found for Dashboard page.</div>;
+        return <div>Configuration not found for Dashboard page.</div>
     }
 
     // Calculate all-time total profits
     const totalProfits = saleStockLogs.reduce(
         (total, log) => total + calculateLogProfit(log),
         0
-    );
+    )
 
     // Filter by log.createdAt (when the sale happened) & use the same profit formula
     const novemberSaleLogs = saleStockLogs.filter((log) => {
         const date = new Date(log.createdAt);
-        return date.getMonth() === 10 && date.getFullYear() === 2026;
-    });
+        return date.getMonth() === 10 && date.getFullYear() === 2026
+    })
 
     const NovemberProfits = novemberSaleLogs.reduce(
         (total, log) => total + calculateLogProfit(log),
         0
-    );
+    )
 
     const belowMinimum = storeStocks.filter(
         (storeStock) => storeStock.quantity < storeStock.minStockThreshold
-    );
+    )
 
     const stats = [
         {
@@ -82,7 +82,7 @@ export default async function DashboardPage() {
             value: storesCount,
             subline: "Available stores",
         },
-    ];
+    ]
 
     return (
         <div className="bg-gray-50 w-full">
@@ -94,5 +94,5 @@ export default async function DashboardPage() {
                 NovemberProfits={Number(NovemberProfits.toFixed(2))}
             />
         </div>
-    );
+    )
 }

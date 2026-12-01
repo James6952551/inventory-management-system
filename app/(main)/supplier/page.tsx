@@ -1,16 +1,12 @@
 import Header from "@/components/Header";
 import { statsHeaderItems } from "@/constants"
 import { getSuppliers } from "./actions";
-import SupplyView from "./supplier-view";
+import SupplierView from "./supplier-view";
 
 export const instant = false;
 
-export default async function CategoryPage() {
+export default async function SupplierPage() {
     const suppliers = await getSuppliers()
-
-    const suppliersEithPhone = suppliers.filter((supplier) => {
-        return supplier.phone
-    })
 
     const supplierConfig = statsHeaderItems.find(item => item.pageTitle === "Supplier")
 
@@ -27,18 +23,15 @@ export default async function CategoryPage() {
         },
     ]
 
-    
-
     return (
         <div className="bg-gray-50 w-full">
             {/* Header */}
             <Header />
-            <SupplyView 
+            <SupplierView 
                 suppliers={suppliers}
                 supplierConfig={supplierConfig}   
                 stats={stats} 
             />
-            
         </div>
     )
 }

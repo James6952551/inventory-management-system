@@ -1,7 +1,7 @@
 import Header from "@/components/Header";
 import { statsHeaderItems } from "@/constants"
 import { getUsers } from "./actions";
-import SupplyView from "./user-view";
+import UserView from "./user-view";
 
 export const instant = false;
 
@@ -37,18 +37,15 @@ export default async function UserPage() {
         }
     ]
 
-    
-
     return (
         <div className="bg-gray-50 w-full">
             {/* Header */}
             <Header />
-            <SupplyView 
+            <UserView 
                 users={users}
                 userConfig={userConfig}   
                 stats={stats} 
             />
-            
         </div>
     )
 }

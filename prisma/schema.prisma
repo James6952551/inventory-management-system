@@ -91,6 +91,8 @@ model StockLog {
   product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
   user    User    @relation(fields: [userId], references: [id], onDelete: Restrict)
 
+  @@index([storeId])
+  @@index([productId])
   @@map("stock_log")
 }
 
@@ -121,6 +123,8 @@ model StoreStock {
   product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 
   @@unique([storeId, productId]) // Ensures a product only has one stock entry per store
+  @@index([storeId])
+  @@index([productId])
   @@map("store_stock")
 }
 

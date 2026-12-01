@@ -9,16 +9,15 @@ import { getStores } from "../store/actions";
 
 export const instant = false;
 
-export default async function ProductPage() {
-    const storeStocks = await getStoreStocks()
-
-    const products = await getProducts()
-
-    const categories = await getCategories()
-
-    const stores = await getStores()
-
-    const suppliers = await getSuppliers()
+export default async function StockPage() {
+    // Run independent database queries in parallel
+    const [storeStocks, products, categories, stores, suppliers] = await Promise.all([
+        getStoreStocks(),
+        getProducts(),
+        getCategories(),
+        getStores(),
+        getSuppliers()
+    ])
 
     const stockConfig = statsHeaderItems.find(item => item.pageTitle === "Stock")
 
@@ -39,7 +38,6 @@ export default async function ProductPage() {
                 suppliers={suppliers}
                 stockConfig={stockConfig}   
             />
-            
         </div>
     )
 }

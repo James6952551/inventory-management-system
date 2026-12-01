@@ -1,16 +1,12 @@
 import Header from "@/components/Header";
 import { statsHeaderItems } from "@/constants"
 import { getStores } from "./actions";
-import SupplyView from "./store-view";
+import StoreView from "./store-view";
 
 export const instant = false;
 
-export default async function CategoryPage() {
+export default async function StorePage() {
     const stores = await getStores()
-
-    const storesWithAddress = stores.filter((store) => {
-        return store.address
-    })
 
     const storeConfig = statsHeaderItems.find(item => item.pageTitle === "Store")
 
@@ -32,18 +28,15 @@ export default async function CategoryPage() {
         },
     ]
 
-    
-
     return (
         <div className="bg-gray-50 w-full">
             {/* Header */}
             <Header />
-            <SupplyView 
+            <StoreView 
                 stores={stores}
                 storeConfig={storeConfig}   
                 stats={stats} 
             />
-            
         </div>
     )
 }
